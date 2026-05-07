@@ -1,0 +1,322 @@
+<!doctype html>
+<html lang="id" class="h-full">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Raja Ampat Tourism</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lucide@0.263.0/dist/umd/lucide.min.js"></script>
+  <script src="/_sdk/element_sdk.js"></script>
+  <script src="/_sdk/data_sdk.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&amp;family=Outfit:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html, body { height: 100%; width: 100%; }
+    body { font-family: 'Outfit', sans-serif; }
+    .font-display { font-family: 'Playfair Display', serif; }
+    
+    .hero-slider { position: relative; width: 100%; height: 100%; overflow: hidden; }
+    .slide { position: absolute; inset: 0; opacity: 0; transition: opacity 1.5s ease; }
+    .slide.active { opacity: 1; }
+    .slide-bg { width: 100%; height: 100%; object-fit: cover; }
+    
+    .glass { background: rgba(255,255,255,0.08); backdrop-filter: blur(12px); border: 1px solid rgba(255,255,255,0.15); }
+    .glass-dark { background: rgba(0,30,50,0.85); backdrop-filter: blur(16px); }
+    
+    @keyframes fadeUp { from { opacity:0; transform: translateY(30px); } to { opacity:1; transform: translateY(0); } }
+    .fade-up { animation: fadeUp 0.8s ease forwards; }
+    .fade-up-d1 { animation-delay: 0.2s; opacity: 0; }
+    .fade-up-d2 { animation-delay: 0.4s; opacity: 0; }
+    .fade-up-d3 { animation-delay: 0.6s; opacity: 0; }
+    
+    .destination-card { transition: transform 0.4s ease, box-shadow 0.4s ease; }
+    .destination-card:hover { transform: translateY(-8px); box-shadow: 0 20px 60px rgba(0,80,120,0.3); }
+    
+    .btn-primary { background: linear-gradient(135deg, #0891b2, #0e7490); transition: all 0.3s ease; }
+    .btn-primary:hover { background: linear-gradient(135deg, #06b6d4, #0891b2); transform: translateY(-2px); box-shadow: 0 8px 30px rgba(8,145,178,0.4); }
+    
+    .whatsapp-float { position: fixed; bottom: 24px; right: 24px; z-index: 1000; width: 60px; height: 60px; border-radius: 50%; background: #25D366; display: flex; align-items: center; justify-content: center; box-shadow: 0 6px 24px rgba(37,211,102,0.4); transition: transform 0.3s ease; }
+    .whatsapp-float:hover { transform: scale(1.1); }
+    
+    .nav-blur { background: rgba(0,20,40,0.7); backdrop-filter: blur(12px); }
+    
+    input, select, textarea { transition: border-color 0.3s ease, box-shadow 0.3s ease; }
+    input:focus, select:focus, textarea:focus { border-color: #0891b2; box-shadow: 0 0 0 3px rgba(8,145,178,0.15); outline: none; }
+    
+    .toast { position: fixed; top: 24px; right: 24px; z-index: 9999; padding: 16px 24px; border-radius: 12px; background: #065f46; color: white; font-weight: 500; transform: translateX(120%); transition: transform 0.4s ease; }
+    .toast.show { transform: translateX(0); }
+    
+    .section-divider { height: 4px; width: 60px; background: linear-gradient(90deg, #0891b2, #06b6d4); border-radius: 2px; }
+  </style>
+  <style>body { box-sizing: border-box; }</style>
+ </head>
+ <body class="h-full w-full overflow-auto" style="background: #021a2b;"><!-- Toast -->
+  <div id="toast" class="toast">
+   <i data-lucide="check-circle" style="width:18px;height:18px;display:inline-block;vertical-align:middle;margin-right:8px;"></i><span id="toast-msg">Berhasil!</span>
+  </div><!-- Navigation -->
+  <nav class="nav-blur fixed top-0 left-0 right-0 z-50 px-6 py-4">
+   <div class="max-w-7xl mx-auto flex items-center justify-between">
+    <div class="flex items-center gap-2">
+     <svg width="32" height="32" viewbox="0 0 32 32" fill="none">
+      <circle cx="16" cy="16" r="14" stroke="#06b6d4" stroke-width="2" /><path d="M10 20c2-4 4-8 6-8s4 4 6 8" stroke="#06b6d4" stroke-width="2" fill="none" /><circle cx="16" cy="10" r="3" fill="#06b6d4" />
+     </svg><span class="text-white font-bold text-lg">Raja Ampat</span>
+    </div>
+    <div class="hidden md:flex items-center gap-8"><a href="#home" class="text-gray-300 hover:text-cyan-400 transition text-sm font-medium">Beranda</a> <a href="#destinations" class="text-gray-300 hover:text-cyan-400 transition text-sm font-medium">Destinasi</a> <a href="#booking" class="text-gray-300 hover:text-cyan-400 transition text-sm font-medium">Pesan Tiket</a> <a href="#contact" class="text-gray-300 hover:text-cyan-400 transition text-sm font-medium">Kontak</a>
+    </div>
+   </div>
+  </nav><!-- Hero Section -->
+  <section id="home" class="relative w-full" style="height:100%;">
+   <div class="hero-slider">
+    <div class="slide active">
+     <img src="https://akcdn.detik.net.id/community/media/visual/2019/02/28/e27d496c-d76b-4415-8cc3-d1131c07215f_169.jpeg?w=700&amp;q=90" alt="Raja Ampat Islands" loading="lazy" style="width:100%; height:100%; object-fit:cover;" onerror="console.error('Image failed to load:', this.src); this.style.background='linear-gradient(135deg, #064e6e 0%, #0c2d48 40%, #021a2b 100%)'; this.alt='Raja Ampat - Image unavailable';">
+     <div style="position:absolute; inset:0; background: linear-gradient(135deg, rgba(0,0,0,0.3) 0%, rgba(0,0,0,0.5) 100%);"></div>
+    </div>
+    <div class="slide">
+     <img src="https://angkasatour.co.id/wp-content/uploads/2025/07/Desa-Arborek-destinasi-raja-ampat.webp" alt="Desa Arborek Raja Ampat" loading="lazy" style="width:100%; height:100%; object-fit:cover;" onerror="console.error('Image failed to load:', this.src); this.style.background='linear-gradient(135deg, #134e4a 0%, #064e3b 40%, #021a2b 100%)'; this.alt='Image unavailable';">
+     <div style="position:absolute; inset:0; background: linear-gradient(135deg, rgba(0,0,0,0.3) 0%, rgba(0,0,0,0.5) 100%);"></div>
+    </div>
+    <div class="slide">
+     <img src="https://assets.promediateknologi.id/crop/0x0:0x0/1200x0/webp/photo/p3/102/2024/06/15/raja-empat-545517890.jpg" alt="Raja Ampat Underwater Beauty" loading="lazy" style="width:100%; height:100%; object-fit:cover;" onerror="console.error('Image failed to load:', this.src); this.style.background='linear-gradient(135deg, #1e3a5f 0%, #0f172a 50%, #021a2b 100%)'; this.alt='Image unavailable';">
+     <div style="position:absolute; inset:0; background: linear-gradient(135deg, rgba(0,0,0,0.3) 0%, rgba(0,0,0,0.5) 100%);"></div>
+    </div>
+   </div>
+   <div class="absolute inset-0 flex items-center justify-center z-10">
+    <div class="text-center px-6">
+     <h1 id="heroTitle" class="font-display text-5xl md:text-7xl font-900 text-white mb-6 fade-up" style="text-shadow: 0 4px 30px rgba(0,0,0,0.5);">Raja Ampat Paradise</h1>
+     <p id="heroSubtitle" class="text-xl md:text-2xl text-cyan-100 font-light mb-10 fade-up fade-up-d1" style="text-shadow: 0 2px 15px rgba(0,0,0,0.4);">Jelajahi Surga Bawah Laut Indonesia</p><a href="#booking" class="inline-block btn-primary text-white px-8 py-4 rounded-full font-semibold text-lg fade-up fade-up-d2">Pesan Tiket Sekarang</a>
+    </div>
+   </div><!-- Slide indicators -->
+   <div class="absolute bottom-8 left-1/2 -translate-x-1/2 z-10 flex gap-3"><button class="slide-dot w-3 h-3 rounded-full bg-white/80" data-slide="0"></button> <button class="slide-dot w-3 h-3 rounded-full bg-white/30" data-slide="1"></button> <button class="slide-dot w-3 h-3 rounded-full bg-white/30" data-slide="2"></button>
+   </div>
+  </section><!-- Destinations Section -->
+  <section id="destinations" class="py-24 px-6" style="background: linear-gradient(180deg, #021a2b 0%, #0a2540 100%);">
+   <div class="max-w-7xl mx-auto">
+    <div class="text-center mb-16">
+     <h2 class="font-display text-4xl md:text-5xl font-bold text-white mb-4">Destinasi Populer</h2>
+     <div class="section-divider mx-auto mb-4"></div>
+     <p class="text-gray-400 text-lg max-w-2xl mx-auto">Temukan keindahan alam Raja Ampat yang menakjubkan</p>
+    </div>
+    <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8"><!-- Card 1 -->
+     <div class="destination-card rounded-2xl overflow-hidden" style="background: #0d3350;">
+      <div class="h-52 relative overflow-hidden">
+       <svg viewbox="0 0 400 200" class="w-full h-full" preserveaspectratio="xMidYMid slice"><rect width="400" height="200" fill="#0c4a6e" /> <path d="M0 120 Q100 90 200 110 T400 100 V200 H0Z" fill="#0891b2" opacity="0.4" /> <path d="M0 140 Q150 120 300 135 T400 130 V200 H0Z" fill="#06b6d4" opacity="0.3" /> <circle cx="320" cy="50" r="30" fill="#fbbf24" opacity="0.3" /> <path d="M50 160 Q60 145 70 160 Q80 145 90 160" stroke="#67e8f9" stroke-width="2" fill="none" /> <path d="M250 150 Q265 130 280 150 Q295 130 310 150" stroke="#67e8f9" stroke-width="2" fill="none" /> <ellipse cx="200" cy="170" rx="60" ry="15" fill="#134e4a" opacity="0.5" /> <path d="M170 170 L180 140 L190 165 L200 135 L210 160 L220 140 L230 170" stroke="#10b981" stroke-width="2" fill="none" />
+       </svg>
+       <div class="absolute top-3 right-3 glass rounded-full px-3 py-1 text-xs text-white font-medium">
+        ⭐ 4.9
+       </div>
+      </div>
+      <div class="p-6">
+       <h3 class="text-xl font-bold text-white mb-2">Wayag Islands</h3>
+       <p class="text-gray-400 text-sm mb-4">Ikon Raja Ampat dengan pemandangan karst yang ikonik dan laguna biru jernih</p>
+       <div class="flex items-center justify-between"><span class="text-cyan-400 font-bold text-lg">Rp 500.000</span> <a href="#booking" class="text-cyan-400 text-sm font-medium hover:text-cyan-300 transition">Pesan →</a>
+       </div>
+      </div>
+     </div><!-- Card 2 -->
+     <div class="destination-card rounded-2xl overflow-hidden" style="background: #0d3350;">
+      <div class="h-52 relative overflow-hidden">
+       <svg viewbox="0 0 400 200" class="w-full h-full" preserveaspectratio="xMidYMid slice"><rect width="400" height="200" fill="#064e3b" /> <path d="M0 130 Q100 110 200 125 T400 115 V200 H0Z" fill="#10b981" opacity="0.3" /> <path d="M0 150 Q200 135 400 145 V200 H0Z" fill="#0d9488" opacity="0.3" /> <ellipse cx="200" cy="180" rx="120" ry="20" fill="#155e75" opacity="0.4" /> <path d="M100 180 C120 130 140 140 160 180" stroke="#34d399" stroke-width="2" fill="#065f46" opacity="0.6" /> <path d="M220 180 C240 120 270 130 290 180" stroke="#34d399" stroke-width="2" fill="#065f46" opacity="0.6" /> <circle cx="60" cy="60" r="4" fill="#fcd34d" opacity="0.6" /> <circle cx="340" cy="40" r="3" fill="#fcd34d" opacity="0.4" /> <path d="M150 90 Q160 70 170 90" stroke="#6ee7b7" stroke-width="1" fill="none" opacity="0.5" />
+       </svg>
+       <div class="absolute top-3 right-3 glass rounded-full px-3 py-1 text-xs text-white font-medium">
+        ⭐ 4.8
+       </div>
+      </div>
+      <div class="p-6">
+       <h3 class="text-xl font-bold text-white mb-2">Pianemo</h3>
+       <p class="text-gray-400 text-sm mb-4">Surga snorkeling dengan terumbu karang berwarna-warni dan ikan tropis</p>
+       <div class="flex items-center justify-between"><span class="text-cyan-400 font-bold text-lg">Rp 450.000</span> <a href="#booking" class="text-cyan-400 text-sm font-medium hover:text-cyan-300 transition">Pesan →</a>
+       </div>
+      </div>
+     </div><!-- Card 3 -->
+     <div class="destination-card rounded-2xl overflow-hidden" style="background: #0d3350;">
+      <div class="h-52 relative overflow-hidden">
+       <svg viewbox="0 0 400 200" class="w-full h-full" preserveaspectratio="xMidYMid slice"><rect width="400" height="200" fill="#1e3a5f" /> <path d="M0 100 Q50 80 100 95 T200 85 T300 95 T400 90 V200 H0Z" fill="#0369a1" opacity="0.4" /> <path d="M0 130 Q100 115 200 125 T400 120 V200 H0Z" fill="#0891b2" opacity="0.3" /> <ellipse cx="200" cy="160" rx="80" ry="30" fill="#0e7490" opacity="0.3" /> <path d="M160 160 A40 20 0 0 1 240 160" stroke="#67e8f9" stroke-width="1.5" fill="none" opacity="0.5" /> <circle cx="200" cy="155" r="12" fill="#06b6d4" opacity="0.2" /> <path d="M180 150 Q190 140 200 150 Q210 140 220 150" stroke="#a5f3fc" stroke-width="1.5" fill="none" /> <circle cx="80" cy="50" r="25" fill="#fbbf24" opacity="0.15" />
+       </svg>
+       <div class="absolute top-3 right-3 glass rounded-full px-3 py-1 text-xs text-white font-medium">
+        ⭐ 4.9
+       </div>
+      </div>
+      <div class="p-6">
+       <h3 class="text-xl font-bold text-white mb-2">Misool</h3>
+       <p class="text-gray-400 text-sm mb-4">Diving spot terbaik dengan keanekaragaman hayati laut yang luar biasa</p>
+       <div class="flex items-center justify-between"><span class="text-cyan-400 font-bold text-lg">Rp 600.000</span> <a href="#booking" class="text-cyan-400 text-sm font-medium hover:text-cyan-300 transition">Pesan →</a>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </section><!-- Booking Section -->
+  <section id="booking" class="py-24 px-6" style="background: linear-gradient(180deg, #0a2540 0%, #021a2b 100%);">
+   <div class="max-w-3xl mx-auto">
+    <div class="text-center mb-12">
+     <h2 class="font-display text-4xl md:text-5xl font-bold text-white mb-4">Pesan Tiket</h2>
+     <div class="section-divider mx-auto mb-4"></div>
+     <p class="text-gray-400 text-lg">Isi formulir di bawah untuk memesan tiket wisata Anda</p>
+    </div>
+    <form id="bookingForm" class="glass-dark rounded-3xl p-8 md:p-12 border border-cyan-900/30">
+     <div class="grid md:grid-cols-2 gap-6 mb-6">
+      <div><label for="name" class="block text-gray-300 text-sm font-medium mb-2">Nama Lengkap</label> <input type="text" id="name" required placeholder="Masukkan nama Anda" class="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/10 text-white placeholder-gray-500 text-sm">
+      </div>
+      <div><label for="email" class="block text-gray-300 text-sm font-medium mb-2">Email</label> <input type="email" id="email" required placeholder="email@contoh.com" class="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/10 text-white placeholder-gray-500 text-sm">
+      </div>
+     </div>
+     <div class="grid md:grid-cols-2 gap-6 mb-6">
+      <div><label for="phone" class="block text-gray-300 text-sm font-medium mb-2">No. WhatsApp</label> <input type="tel" id="phone" required placeholder="08xxxxxxxxxx" class="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/10 text-white placeholder-gray-500 text-sm">
+      </div>
+      <div><label for="destination" class="block text-gray-300 text-sm font-medium mb-2">Destinasi</label> <select id="destination" required class="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/10 text-white text-sm"> <option value="" class="bg-gray-800">Pilih destinasi</option> <option value="Wayag Islands" class="bg-gray-800">Wayag Islands - Rp 500.000</option> <option value="Pianemo" class="bg-gray-800">Pianemo - Rp 450.000</option> <option value="Misool" class="bg-gray-800">Misool - Rp 600.000</option> </select>
+      </div>
+     </div>
+     <div class="grid md:grid-cols-2 gap-6 mb-6">
+      <div><label for="visitDate" class="block text-gray-300 text-sm font-medium mb-2">Tanggal Kunjungan</label> <input type="date" id="visitDate" required class="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/10 text-white text-sm">
+      </div>
+      <div><label for="guests" class="block text-gray-300 text-sm font-medium mb-2">Jumlah Orang</label> <input type="number" id="guests" min="1" max="20" value="1" required class="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/10 text-white text-sm">
+      </div>
+     </div>
+     <div class="mb-8"><label for="notes" class="block text-gray-300 text-sm font-medium mb-2">Catatan Tambahan</label> <textarea id="notes" rows="3" placeholder="Permintaan khusus atau catatan lainnya..." class="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/10 text-white placeholder-gray-500 text-sm resize-none"></textarea>
+     </div><button type="submit" id="submitBtn" class="w-full btn-primary text-white py-4 rounded-xl font-semibold text-lg flex items-center justify-center gap-2"> <i data-lucide="ticket" style="width:20px;height:20px;"></i> <span id="submitText">Pesan Sekarang</span> </button>
+    </form>
+   </div>
+  </section><!-- Contact Section -->
+  <section id="contact" class="py-20 px-6" style="background: #021a2b;">
+   <div class="max-w-4xl mx-auto text-center">
+    <h2 class="font-display text-3xl md:text-4xl font-bold text-white mb-4">Hubungi Kami</h2>
+    <div class="section-divider mx-auto mb-6"></div>
+    <p class="text-gray-400 mb-10 max-w-xl mx-auto">Punya pertanyaan? Hubungi kami via WhatsApp untuk informasi lebih lanjut</p>
+    <div class="flex flex-wrap justify-center gap-6"><a id="waLink" href="https://wa.me/6281234567890?text=Halo%2C%20saya%20ingin%20bertanya%20tentang%20wisata%20Raja%20Ampat" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-3 bg-green-600 hover:bg-green-500 text-white px-8 py-4 rounded-full font-semibold transition transform hover:-translate-y-1">
+      <svg width="24" height="24" viewbox="0 0 24 24" fill="white">
+       <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z" /><path d="M12 2C6.477 2 2 6.477 2 12c0 1.89.525 3.66 1.438 5.168L2 22l4.832-1.438A9.955 9.955 0 0012 22c5.523 0 10-4.477 10-10S17.523 2 12 2zm0 18a8 8 0 01-4.243-1.214l-.304-.18-2.871.853.853-2.871-.18-.304A8 8 0 1112 20z" />
+      </svg> Chat WhatsApp </a>
+    </div>
+   </div>
+  </section><!-- Footer -->
+  <footer class="py-8 px-6 border-t border-white/5" style="background: #011420;">
+   <div class="max-w-7xl mx-auto text-center">
+    <p class="text-gray-500 text-sm">© 2024 Raja Ampat Tourism. All rights reserved.</p>
+   </div>
+  </footer><!-- WhatsApp Float --> <a id="waFloat" href="https://wa.me/6281234567890?text=Halo%2C%20saya%20ingin%20bertanya%20tentang%20wisata%20Raja%20Ampat" target="_blank" rel="noopener noreferrer" class="whatsapp-float">
+   <svg width="32" height="32" viewbox="0 0 24 24" fill="white">
+    <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z" /><path d="M12 2C6.477 2 2 6.477 2 12c0 1.89.525 3.66 1.438 5.168L2 22l4.832-1.438A9.955 9.955 0 0012 22c5.523 0 10-4.477 10-10S17.523 2 12 2zm0 18a8 8 0 01-4.243-1.214l-.304-.18-2.871.853.853-2.871-.18-.304A8 8 0 1112 20z" />
+   </svg></a>
+  <script>
+    // Default config
+    const defaultConfig = {
+      hero_title: 'Raja Ampat Paradise',
+      hero_subtitle: 'Jelajahi Surga Bawah Laut Indonesia',
+      whatsapp_number: '6281234567890',
+      background_color: '#021a2b',
+      surface_color: '#0d3350',
+      text_color: '#ffffff',
+      primary_action_color: '#0891b2',
+      secondary_action_color: '#25D366',
+      font_family: 'Playfair Display',
+      font_size: 16
+    };
+
+    // Element SDK
+    window.elementSdk.init({
+      defaultConfig,
+      onConfigChange: async (config) => {
+        const title = config.hero_title || defaultConfig.hero_title;
+        const subtitle = config.hero_subtitle || defaultConfig.hero_subtitle;
+        const waNum = config.whatsapp_number || defaultConfig.whatsapp_number;
+        const bgColor = config.background_color || defaultConfig.background_color;
+        const surfaceColor = config.surface_color || defaultConfig.surface_color;
+        const textColor = config.text_color || defaultConfig.text_color;
+        const primaryColor = config.primary_action_color || defaultConfig.primary_action_color;
+        const secondaryColor = config.secondary_action_color || defaultConfig.secondary_action_color;
+        const fontFamily = config.font_family || defaultConfig.font_family;
+        const fontSize = config.font_size || defaultConfig.font_size;
+
+        document.getElementById('heroTitle').textContent = title;
+        document.getElementById('heroSubtitle').textContent = subtitle;
+
+        const waUrl = `https://wa.me/${waNum}?text=Halo%2C%20saya%20ingin%20bertanya%20tentang%20wisata%20Raja%20Ampat`;
+        document.getElementById('waLink').href = waUrl;
+        document.getElementById('waFloat').href = waUrl;
+
+        document.body.style.background = bgColor;
+        document.querySelectorAll('.destination-card').forEach(c => c.style.background = surfaceColor);
+        document.querySelectorAll('h1,h2,h3').forEach(el => { el.style.color = textColor; el.style.fontFamily = `${fontFamily}, serif`; });
+        document.querySelectorAll('p, label, span').forEach(el => el.style.fontSize = `${fontSize}px`);
+
+        document.querySelectorAll('.btn-primary').forEach(btn => btn.style.background = `linear-gradient(135deg, ${primaryColor}, ${primaryColor}dd)`);
+        document.querySelector('.whatsapp-float').style.background = secondaryColor;
+      },
+      mapToCapabilities: (config) => ({
+        recolorables: [
+          { get: () => config.background_color || defaultConfig.background_color, set: (v) => { config.background_color = v; window.elementSdk.setConfig({ background_color: v }); } },
+          { get: () => config.surface_color || defaultConfig.surface_color, set: (v) => { config.surface_color = v; window.elementSdk.setConfig({ surface_color: v }); } },
+          { get: () => config.text_color || defaultConfig.text_color, set: (v) => { config.text_color = v; window.elementSdk.setConfig({ text_color: v }); } },
+          { get: () => config.primary_action_color || defaultConfig.primary_action_color, set: (v) => { config.primary_action_color = v; window.elementSdk.setConfig({ primary_action_color: v }); } },
+          { get: () => config.secondary_action_color || defaultConfig.secondary_action_color, set: (v) => { config.secondary_action_color = v; window.elementSdk.setConfig({ secondary_action_color: v }); } }
+        ],
+        borderables: [],
+        fontEditable: { get: () => config.font_family || defaultConfig.font_family, set: (v) => { config.font_family = v; window.elementSdk.setConfig({ font_family: v }); } },
+        fontSizeable: { get: () => config.font_size || defaultConfig.font_size, set: (v) => { config.font_size = v; window.elementSdk.setConfig({ font_size: v }); } }
+      }),
+      mapToEditPanelValues: (config) => new Map([
+        ['hero_title', config.hero_title || defaultConfig.hero_title],
+        ['hero_subtitle', config.hero_subtitle || defaultConfig.hero_subtitle],
+        ['whatsapp_number', config.whatsapp_number || defaultConfig.whatsapp_number]
+      ])
+    });
+
+    // Data SDK for bookings
+    const dataHandler = { onDataChanged(data) {} };
+    window.dataSdk.init(dataHandler);
+
+    // Booking form
+    document.getElementById('bookingForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const btn = document.getElementById('submitBtn');
+      const txt = document.getElementById('submitText');
+      btn.disabled = true;
+      txt.textContent = 'Memproses...';
+
+      const record = {
+        name: document.getElementById('name').value,
+        email: document.getElementById('email').value,
+        phone: document.getElementById('phone').value,
+        destination: document.getElementById('destination').value,
+        visit_date: document.getElementById('visitDate').value,
+        guests: parseInt(document.getElementById('guests').value),
+        notes: document.getElementById('notes').value || '',
+        booked_at: new Date().toISOString()
+      };
+
+      const result = await window.dataSdk.create(record);
+      btn.disabled = false;
+      txt.textContent = 'Pesan Sekarang';
+
+      if (result.isOk) {
+        showToast('Pemesanan berhasil! Kami akan menghubungi Anda.');
+        e.target.reset();
+      } else {
+        showToast('Gagal memesan. Silakan coba lagi.');
+      }
+    });
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      document.getElementById('toast-msg').textContent = msg;
+      t.classList.add('show');
+      setTimeout(() => t.classList.remove('show'), 4000);
+    }
+
+    // Hero slider
+    let currentSlide = 0;
+    const slides = document.querySelectorAll('.slide');
+    const dots = document.querySelectorAll('.slide-dot');
+    function goToSlide(i) {
+      slides.forEach(s => s.classList.remove('active'));
+      dots.forEach(d => d.style.background = 'rgba(255,255,255,0.3)');
+      slides[i].classList.add('active');
+      dots[i].style.background = 'rgba(255,255,255,0.8)';
+      currentSlide = i;
+    }
+    dots.forEach(d => d.addEventListener('click', () => goToSlide(parseInt(d.dataset.slide))));
+    setInterval(() => goToSlide((currentSlide + 1) % slides.length), 5000);
+
+    lucide.createIcons();
+  </script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9f7d1f3aa47f12b0',t:'MTc3ODEyNDM3NC4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
